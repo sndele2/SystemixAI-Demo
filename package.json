@@ -1,0 +1,41 @@
+{
+  "name": "prequotebot-widget",
+  "version": "1.0.0",
+  "description": "A lightweight, customizable chat widget for service businesses to provide instant quotes and lead qualification",
+  "main": "prequotebot-widget.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "netlify dev",
+    "build": "echo 'No build step required - widget is ready to use'",
+    "deploy": "netlify deploy --build --prod"
+  },
+  "keywords": [
+    "chat",
+    "widget",
+    "quote",
+    "automation",
+    "webhook",
+    "service-business",
+    "lead-qualification",
+    "customer-support"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/prequotebot-widget.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/prequotebot-widget/issues"
+  },
+  "homepage": "https://github.com/your-username/prequotebot-widget#readme",
+  "files": [
+    "prequotebot-widget.js",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

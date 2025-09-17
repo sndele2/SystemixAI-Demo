@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ABC Plumbing - Emergency Plumbing Services</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    .header {
+      background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 3rem 0;
+    }
+    .service-card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .service-card h3 {
+      color: #0066cc;
+      margin-bottom: 1rem;
+    }
+    .cta {
+      background: #f8f9fa;
+      padding: 3rem 0;
+      text-align: center;
+    }
+    .btn {
+      background: #ff6600;
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0.5rem;
+    }
+    .btn:hover {
+      background: #e55a00;
+    }
+  </style>
+  <script>
+    // Configure PreQuoteBot for plumbing business
+    window.PreQuoteBotConfig = {
+      webhookUrl: "https://your-pipedream-url.m.pipedream.net",
+      primaryColor: "#0066cc",
+      accentColor: "#ff6600",
+      title: "ABC Plumbing",
+      welcomeMessage: "Hi! I'm here to help with your plumbing emergency. What's the issue? I can get you a quick quote and schedule a technician."
+    };
+  </script>
+  <script src="../prequotebot-widget.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>ABC Plumbing</h1>
+      <p>24/7 Emergency Plumbing Services • Licensed & Insured</p>
+      <p>Call: (555) 123-4567</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="services">
+      <div class="service-card">
+        <h3>Emergency Repairs</h3>
+        <p>Burst pipes, leaks, clogged drains, and other urgent plumbing issues. Available 24/7.</p>
+        <p><strong>Response Time:</strong> 1-2 hours</p>
+      </div>
+      <div class="service-card">
+        <h3>Drain Cleaning</h3>
+        <p>Professional drain cleaning for sinks, showers, toilets, and main sewer lines.</p>
+        <p><strong>Starting at:</strong> $89</p>
+      </div>
+      <div class="service-card">
+        <h3>Water Heater Service</h3>
+        <p>Installation, repair, and maintenance of all water heater types.</p>
+        <p><strong>Starting at:</strong> $199</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Need Immediate Help?</h2>
+      <p>Get a quick quote and schedule a technician right now!</p>
+      <button class="btn" onclick="window.PreQuoteBot.open()">Start Chat</button>
+      <a href="tel:555-123-4567" class="btn">Call Now</a>
+    </section>
+  </main>
+
+  <footer style="background: #333; color: white; padding: 2rem 0; text-align: center;">
+    <div class="container">
+      <p>&copy; 2024 ABC Plumbing. All rights reserved.</p>
+      <p>Licensed • Bonded • Insured</p>
+    </div>
+  </footer>
+</body>
+</html>
