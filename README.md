@@ -39,3 +39,4 @@ chmod +x test-proxy.sh test-health.sh
 - Publish directory: `dist/`
 - Env vars: add N8N_WEBHOOK_URL, N8N_HEADER_NAME, N8N_HEADER_VALUE in Site Settings → Environment variables
 - Deploy summary should show "2 functions deployed"# Trigger deployment Thu Oct  9 17:47:44 CDT 2025
+# Deployment Test Thu Oct  9 17:55:25 CDT 2025
