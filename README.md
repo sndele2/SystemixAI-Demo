@@ -38,4 +38,4 @@ chmod +x test-proxy.sh test-health.sh
 - On Netlify: Add new site → Import from Git → select repo
 - Publish directory: `dist/`
 - Env vars: add N8N_WEBHOOK_URL, N8N_HEADER_NAME, N8N_HEADER_VALUE in Site Settings → Environment variables
-- Deploy summary should show "2 functions deployed"
+- Deploy summary should show "2 functions deployed"# Trigger deployment Thu Oct  9 17:47:44 CDT 2025
