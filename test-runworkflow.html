@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Test OpenAI Workflow Function</title>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+      margin: 20px; 
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    h1 { 
+      background: #111;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #chat { 
+      border: none;
+      padding: 20px; 
+      height: 400px; 
+      overflow-y: auto; 
+      background: #f8f9fa;
+    }
+    .user { 
+      color: white;
+      background: #111;
+      padding: 12px 16px;
+      border-radius: 18px;
+      margin: 8px 0;
+      max-width: 80%;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+    .bot { 
+      color: #111;
+      background: white;
+      padding: 12px 16px;
+      border-radius: 18px;
+      margin: 8px 0;
+      max-width: 80%;
+      border: 1px solid #e1e5e9;
+      border-bottom-left-radius: 4px;
+    }
+    .input-container {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #e1e5e9;
+      display: flex;
+      gap: 10px;
+    }
+    #msg { 
+      flex: 1;
+      border: 1px solid #e1e5e9;
+      border-radius: 24px;
+      padding: 12px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    #msg:focus {
+      border-color: #ffca2c;
+    }
+    #send { 
+      background: #ffca2c;
+      color: #111;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    #send:hover {
+      opacity: 0.9;
+    }
+    .error {
+      color: #d32f2f;
+      background: #ffebee;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .info {
+      background: #e8f5e8;
+      color: #2e7d32;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 8px 0;
+    }
+    .typing {
+      color: #666;
+      font-style: italic;
+      padding: 12px 16px;
+      margin: 8px 0;
+    }
+    .debug {
+      background: #f3e5f5;
+      color: #7b1fa2;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Test OpenAI Workflow Function</h1>
+    <div id="chat"></div>
+    <div class="input-container">
+      <input id="msg" type="text" placeholder="Type your message..." />
+      <button id="send">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT = '/.netlify/functions/runworkflow';
+    const chat = document.querySelector('#chat');
+    let isTyping = false;
+
+    function appendMessage(role, text, isError = false, isInfo = false, isDebug = false) {
+      const div = document.createElement('div');
+      if (isError) div.className = 'error';
+      else if (isInfo) div.className = 'info';
+      else if (isDebug) div.className = 'debug';
+      else div.className = role;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showTyping() {
+      if (isTyping) return;
+      isTyping = true;
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing';
+      typingDiv.id = 'typing';
+      typingDiv.textContent = 'Calling OpenAI workflow...';
+      chat.appendChild(typingDiv);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function hideTyping() {
+      const typingDiv = document.querySelector('#typing');
+      if (typingDiv) {
+        typingDiv.remove();
+      }
+      isTyping = false;
+    }
+
+    async function sendToWorkflow(message) {
+      console.log('Sending to workflow:', { message });
+
+      try {
+        const resp = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            message: message
+          })
+        });
+
+        console.log('Response status:', resp.status);
+        console.log('Response headers:', resp.headers);
+
+        if (!resp.ok) {
+          const errorText = await resp.text().catch(() => 'Unknown error');
+          throw new Error(`HTTP ${resp.status}: ${errorText}`);
+        }
+
+        const data = await resp.json();
+        console.log('Response data:', data);
+        
+        return data;
+      } catch (error) {
+        console.error('Fetch error:', error);
+        throw error;
+      }
+    }
+
+    document.querySelector('#send').onclick = async () => {
+      const text = document.querySelector('#msg').value.trim();
+      if (!text) return;
+      
+      appendMessage('user', text);
+      document.querySelector('#msg').value = '';
+      showTyping();
+
+      try {
+        const response = await sendToWorkflow(text);
+        hideTyping();
+        
+        // Display debug info
+        appendMessage('bot', 'Raw response:', false, false, true);
+        appendMessage('bot', JSON.stringify(response, null, 2), false, false, true);
+        
+        // Try to extract the actual message
+        let message = '';
+        if (response && response.choices && response.choices[0] && response.choices[0].message) {
+          message = response.choices[0].message.content;
+        } else if (response && response.content) {
+          message = response.content;
+        } else if (response && response.message) {
+          message = response.message;
+        } else {
+          message = 'No readable message found in response';
+        }
+        
+        appendMessage('bot', `Extracted message: ${message}`);
+        
+      } catch (err) {
+        hideTyping();
+        appendMessage('bot', `Error: ${err.message}`, true);
+        console.error('Error sending message:', err);
+      }
+    };
+
+    // Handle Enter key
+    document.querySelector('#msg').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.querySelector('#send').click();
+      }
+    });
+
+    // Initial message
+    window.addEventListener('load', () => {
+      appendMessage('bot', 'Testing OpenAI workflow function...', false, true);
+      appendMessage('bot', 'Endpoint: ' + ENDPOINT, false, true);
+    });
+  </script>
+</body>
+</html>
